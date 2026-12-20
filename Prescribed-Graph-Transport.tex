@@ -1,0 +1,508 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,newtxmath}
+\usepackage[no-math]{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{microtype,booktabs,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp Gaussian transport constants on prescribed dependency graphs},pdfauthor={Robin Gounder and Samuel Schmidt}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Gaussian approximation \enspace / \enspace Prescribed graphs}\fancyhead[R]{\small Preprint \enspace / \enspace Version 1 \enspace 20 December 2026}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parskip}{3pt}\setlength{\parindent}{12pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\newcommand{\vp}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\sF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\bp}{\overline\Phi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\distc}{d_{\rm cvx}}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\sg}{\Sigma_n}
+\newcommand{\err}{e_n}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\tI}{\mathrm{i}}
+\newcommand{\ball}{\mathcal B}
+\title{\vspace{-22pt}Sharp Gaussian transport constants\\[2pt]on prescribed dependency graphs}
+\author{Robin Gounder\textsuperscript{1}, Samuel Schmidt\textsuperscript{1,2}\\[3pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{20 December 2026}
+\begin{document}\maketitle
+
+
+\newcommand{\KR}{\mathrm{KR}}
+\newcommand{\rk}{\mathcal R}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\la}{\lambda}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\inv}{\mathcal F^{-1}}
+
+
+\newcommand{\Cli}{\mathcal Q}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\om}{\omega}
+\newcommand{\cP}{\mathcal P}
+\begin{abstract}
+We study the worst Gaussian approximation error when the dependency graph is prescribed. For vertex moment order $p>2$ and transport order $1\le q\le p<q+2$, we reduce the leading coefficient to an allocation of moments to cliques, subject to the covariance required of the remaining variables. For growing maximum degree the covariance constraint costs at most a constant divided by the closed degree on the degree-normalized scale. The resulting coefficient is a convex optimization over vertex weights. It is the same for every eligible transport order. For $W_1$ it scales the entire set of signed first-order errors. The key probabilistic step selects one random clique carrying the large observations up to negligible moment error, even when the expected number of large observations diverges. We use two earlier Gaussian approximation expansions as inputs. A semidefinite bound involving the Lovász theta number separates scalar and high-rank covariance on five-cycles. Deleting a vanishing fraction of edges can change the leading constant.
+\end{abstract}
+\noindent\textbf{Keywords.} Dependency graphs, normal approximation, Wasserstein distance, moment inequalities, fractional stable set polytope, Lovász theta number.
+
+\section{A prescribed graph}
+Start with many disjoint complete graphs of even order $D$. Now delete a perfect matching from every component. Each vertex loses just one neighbor. Nevertheless, as $D$ grows in the regime below, the worst leading transport cost drops by the factor $2^{1-p}$. A moment of order $p$ distinguishes two effects of dependence. Covariance can be supplied by many small correlated observations. A large displacement at first order has to be shared on a clique.
+
+Let $G$ be a simple graph on $n$ vertices with closed neighborhoods $N_i$ of sizes at most $D$, where $D$ is an integer with $1\le D\le n$. A family is $G$-dependent if two disjoint vertex sets without a joining edge index independent families. Fix $d$, a positive definite $d\times d$ covariance matrix $\Sigma$, and real orders satisfying
+\begin{equation}\label{reg}
+ p>2,\qquad 1\le q\le p<q+2,\qquad
+ e=D^{p-1}n^{1-p/2}\to0 .
+\end{equation}
+The graph and $D$ may vary with $n$. An admissible row consists of centered $G$-dependent vectors $X_i$ in $\R^d$ with
+\[
+ \E|X_i|^p\le1,\qquad T=n^{-1/2}\sum_i X_i,\qquad \Cov T=\Sigma .
+\]
+Unless specified otherwise assume that the class is nonempty. Let $M_q(G)$ be the supremum of $W_q^q(\LL(T),\Ga_\Sigma)$ over the class, where $\Ga_\Sigma=N(0,\Sigma)$ and $W_q^q$ is the infimum of expected Euclidean displacement to power $q$ over couplings.
+
+\subsection{Two allocations}
+Write $\Cli$ for all nonempty cliques, including singletons. Give vertex $i$ a nonnegative amount $c_{Ci}$ for each clique $C$ containing it. Define
+\begin{equation}\label{alloc}
+ c_i=\sum_{C\ni i}c_{Ci},\quad s_C=\sum_{i\in C}c_{Ci}^{1/p},\qquad
+ F(c)=\frac{\sum_{C\in\Cli}s_C^p}{nD^{p-1}} .
+\end{equation}
+Let $\al$ be the supremum of $F(c)$ over allocations and centered $G$-dependent vectors $Y_i$ satisfying
+\begin{equation}\label{design}
+ \Cov\Big(n^{-1/2}\sum_i Y_i\Big)=\Sigma,\qquad
+ \E|Y_i|^p+c_i\le1\quad\text{for every }i .
+\end{equation}
+Call the $Y_i$ the bulk. It supplies covariance, leaving the amounts $c_{Ci}$ for rare displacements. Let $\be$ be the maximum of $F(c)$ subject only to $c_i\le1$. Both numbers depend on $G,D,p$, and $\al$ also depends on $\Sigma$. By Hölder,
+\begin{equation}\label{basic}
+ 0\le\al\le\be\le1,\qquad F(c)\le n^{-1}\sum_i c_i.
+\end{equation}
+The program for $\al$ has a finite approximation given in Section~\ref{finite}. For $\be$ a smaller program suffices.
+
+\begin{theorem}[A graph formula]\label{graph}
+With $m_p=\E|N(0,\Sigma)|^p$ we have
+\begin{equation}\label{pure}
+ \be=\frac{1}{nD^{p-1}}
+ \min_{\substack{z_i>0\\ \sum_{i\in C}z_i\le1\ (C\in\Cli)}}\sum_i z_i^{1-p},
+ \qquad 0\le\be-\al\le\frac{m_p^{2/p}}{D}.
+\end{equation}
+The minimum is unique. If $D\be\ge m_p^{2/p}$ the admissible class is automatically nonempty.
+\end{theorem}
+
+\subsection{Transport constants}
+Let $\la$ be the smallest eigenvalue of $\Sigma$, $R=\sqrt{2\log(1/e)}$, and $\phi,\Phi$ the standard normal density and distribution function. Set
+\[
+ B_q=\begin{cases} e,&q=1,\\ eR^{q-p},&q>1,\end{cases}
+ \quad
+ K_{p,q}=\begin{cases}
+ \displaystyle\max_{r>0}\frac{\|\Phi(\cdot-r)-\Phi+r\phi-r^2\phi'/2\|_1}{r^p},&q=1,\\[6pt]
+ \displaystyle\sup_{z>1}(z-1)^q z^{-p},&q>1 .
+ \end{cases}
+\]
+For $1<q<p$ the maximum is at $z=p/(p-q)$. For $q=p$ the supremum equals one.
+
+\begin{theorem}[Prescribed graphs]\label{main}
+Using the two expansion results stated in Section~\ref{input}, along every sequence in \eqref{reg},
+\begin{equation}\label{formula}
+ \frac{M_q(G)}{B_q}=\la^{(q-p)/2}K_{p,q}\,\al+o(1).
+\end{equation}
+If $D\to\infty$ one may replace $\al$ by $\be$.
+\end{theorem}
+The error is additive on the displayed scale. When $\al\to0$, the formula asserts $o(B_q)$ and need not identify the next nonzero term. The dependence on transport order and the dependence on the graph separate. The same allocation works for all eligible $q$ at fixed $p$, though the rare displacements realizing it have different sizes.
+
+\subsection{Signed errors}
+For $q=1$ the result holds before taking the norm. Write $\|\cdot\|_{\KR}$ for the dual norm against real one-Lipschitz functions vanishing at zero, on zero-mass signed measures with finite first absolute moment. Write $g_\Sigma$ for the Gaussian density and $\partial_a=a\cdot\nabla$. Define the signed measure
+\[
+ \rk_\Sigma(a)(dx)=
+ [g_\Sigma(x-a)-g_\Sigma(x)+\partial_a g_\Sigma(x)-\partial_a^2 g_\Sigma(x)/2]\,dx .
+\]
+Let $\mathcal C_\Sigma$ be the closed convex hull of zero and $\kk(a)=|a|^{-p}\rk_\Sigma(a)$ for $a\ne0$, in this norm.
+\begin{theorem}[Shape of the error set]\label{shape}
+If $2<p<3$, the set of all $(\LL(T)-\Ga_\Sigma)/e$ on the prescribed graph has Hausdorff distance $o(1)$ from $\al\mathcal C_\Sigma$ in $\KR$. For $D\to\infty$ the same conclusion holds with $\be$.
+\end{theorem}
+
+\subsection{Relation to previous work}
+The use of independent sets to estimate dependent sums appears, for example, in Janson \cite{J}. For normal approximation under local dependence see Liu and Austern \cite{LA} and Zhang and Xie \cite{ZX}. Our companion preprints \cite{GT,W} supply the analytic inputs here. The clique allocation for copies of a fixed graph and the corresponding large-budget dual were studied in our draft \cite{fixed}. Theorem 4 of \cite{W} characterizes when a graph attains the full degree bound for $W_1$. Here we compute the coefficient also for graphs that fail that criterion. We allow arbitrary prescribed graphs, provide a single-clique selection argument uniform in the degree, and impose the covariance exactly without assuming an additional law with strict moment slack.
+
+The constraints in \eqref{pure} describe the positive part of the fractional stable set polytope. The duality belongs to the setting of antiblocking convex sets \cite{CK}. We give elementary arguments for the specific objective and its products. The theta comparison in Section~\ref{theta} uses the classical semidefinite parameter of Lovász \cite{Lov}.
+
+\section{The graph formula and the cost of covariance}
+\begin{proof}[Proof of Theorem~\ref{graph}]
+For feasible $z$ in \eqref{pure}, Hölder gives
+\[
+ s_C^p\le \Big(\sum_{i\in C}z_i\Big)^{p-1}
+             \sum_{i\in C}z_i^{1-p}c_{Ci}.
+\]
+Summation proves the upper bound. The objective diverges on approaching a zero coordinate, and $z_i\le1$ by singleton constraints. Strict convexity gives a unique minimizer. At this minimizer the vector $(z_i^{-p})_i$ is a nonnegative combination of the indicator vectors of tight cliques. Indeed, otherwise separation from their finitely generated cone gives a direction with nonpositive sum on each tight clique and positive scalar product with $(z_i^{-p})_i$. A small step in that direction is feasible and decreases the objective. Write $z_i^{-p}=\sum_{C\ni i}u_C$ with $u_C\ge0$ supported on tight cliques. Set $c_{Ci}=u_C z_i^p$. Then $c_i=1$ and $s_C^p=u_C$ on tight cliques, so
+\[
+ \sum_C s_C^p=\sum_C u_C=\sum_i z_i^{1-p}.
+\]
+This proves the formula.
+
+Choose a maximizing allocation for $\be$ and put
+\[
+ H=\frac1n\sum_C\left(\sum_{i\in C}\sqrt{c_{Ci}}\right)^2 .
+\]
+By the power mean inequality $s_C^p\le |C|^{p-2}(\sum_{i\in C}\sqrt{c_{Ci}})^2$, hence $H\ge D\be>0$. With independent $Z_C\sim\Ga_\Sigma$ put
+\[
+ Y_i=H^{-1/2}\sum_{C\ni i}\sqrt{c_{Ci}}Z_C .
+\]
+Separated sets use disjoint Gaussian inputs. The normalized sum has covariance $\Sigma$ and $\E|Y_i|^p=m_p(c_i/H)^{p/2}$. If $D\be\ge m_p^{2/p}$ the row is feasible. Keeping this bulk and multiplying the allocation by $1-m_p(D\be)^{-p/2}$ gives
+\[
+ \al\ge\be\big(1-m_p(D\be)^{-p/2}\big).
+\]
+Since $p/2>1$ this implies the claimed gap. For $D\be<m_p^{2/p}$ use $\al\ge0$ on a nonempty class.
+\end{proof}
+
+\paragraph{A second dual expression.}
+Let $P(G)=nD^{p-1}\be$, independent of the chosen bound $D$. If $\pi$ varies over probabilities on cliques and $w_i=\Prb_\pi(i\in C)$, then
+\begin{equation}\label{antid}
+ P(G)=\max_\pi\left(\sum_i w_i^{1-1/p}\right)^p .
+\end{equation}
+Indeed $\sum_i w_i z_i\le1$, so apply Hölder to $(w_i z_i)^{1-1/p}z_i^{(1-p)/p}$. Equality follows by taking $\pi_C=u_C/P(G)$ from the preceding proof.
+
+\section{The analytic inputs}\label{input}
+All subsequent limits use \eqref{reg}. Write $U_i=X_i/\sqrt n$, so $D^{p-1}\sum_i\E|U_i|^p\le e$. Set
+\[
+ h=e^{1/(4p)},\quad E_i(u)=\{D|U_i|>u\},\quad
+ J_u=\sum_i U_i\ind_{E_i(u)} .
+\]
+We use the following results from the indicated research preprints. The graph formula, selection lemma and allocation constructions do not depend on these inputs.
+\begin{enumerate}
+\item For $2<p<3$, Theorem 1 of \cite{W} gives
+\begin{equation}\label{w1}
+ \|\LL(T)-\Ga_\Sigma-\E\rk_\Sigma(J_h-\E J_h)\|_{\KR}=o(e).
+\end{equation}
+Here $e/h^p\to0$. Sections 2 and 6 of \cite{W} give
+\begin{equation}\label{norm}
+ \|\rk_\Sigma(a)\|_*\lesssim\min(|a|^3,|a|^2),\qquad
+ \max_{\nu\in\mathcal C_\Sigma}\|\nu\|_{\KR}
+   =\la^{(1-p)/2}K_{p,1},
+\end{equation}
+where $\|\mu\|_*=\int(1+|x|)\,d|\mu|(x)$. For clarity, the first bound follows by Taylor expansion and then the translation bound for $|a|\ge1$. For the second, convolve the corresponding measure at $\la I$ with $\Ga_{\Sigma-\la I}$, which contracts $\KR$. Slicing along $a$ at $\la I$ gives the scalar primitive in $K_{p,1}$ at $r=|a|/\sqrt\la$, with norm multiplied by $\sqrt\la$. Projection gives equality along a least eigenvector. The normalized kernels extend by zero at zero and at infinity, continuously in $\|\cdot\|_*$. Hence the convex hull closure is compact, since it is the image of probability measures on the one-point compactification of $\R^d\setminus\{0\}$ under integration of the extended kernel. Continuity of this integration follows by uniform approximation with finite partitions of unity.
+\item For $1<q\le p<q+2$, Theorem 1 of \cite{GT} gives, with $K=\Sigma^{1/2}\{x:|x|\le1\}$ and Euclidean distance $d_A$ to a set,
+\begin{equation}\label{wq}
+ W_q^q(\LL(T),\Ga_\Sigma)=\E d_{RK}(J_1)^q+o(eR^{q-p}).
+\end{equation}
+In particular the sum in this formula is uncentered. Since $K$ contains the ball of radius $\sqrt\la$,
+\begin{equation}\label{dist}
+ d_{RK}(x)^q\le (|x|-R\sqrt\la)_+^q
+       \le R^{q-p}\la^{(q-p)/2}K_{p,q}|x|^p .
+\end{equation}
+The first inequality is equality on any least eigenvector line.
+\end{enumerate}
+The proofs below reduce the transport assertions to these inputs. A failure of an expansion would affect the corresponding transport conclusion. We do not assume any uniform estimate in dimension.
+
+\section{Selection of a single clique}
+The difficulty in a growing graph is that the probability of at least one large observation need not tend to zero. The relevant quantity is how much $p$th moment can be lost when retaining a single clique.
+
+\begin{lemma}[Selection]\label{select}
+For $u=h$ or $1$ let $x_i=|U_i|\ind_{E_i(u)}$ and $B=\sum_i x_i$. There is a measurable random set $C_*$, empty or a clique in $G$, such that
+\begin{equation}\label{loss}
+ \E B^p=O(e),\qquad
+ \E\left(\sum_{i\notin C_*} x_i\right)^p=o(e).
+\end{equation}
+This holds for every fixed $p>2$ under the moment and graph assumptions with $e\to0$, independently of covariance.
+\end{lemma}
+\begin{proof}
+Put $\delta=e/u^p\to0$. Markov's inequality and direct summation give
+\begin{equation}\label{loads}
+ \Prb(E_i(u))\le D\delta/n,\quad
+ \sum_i\Prb(E_i(u))\le D\delta,\quad
+ \E B\le eu^{1-p}=o(e^{1/p}),\quad
+ \sum_i\E x_i^p\le e/D^{p-1}.
+\end{equation}
+Color greedily with at most $D$ colors and split each independent color class into pieces with total hit probability at most two, starting a new piece when the next vertex would exceed two. Every completed piece except the last has load at least one, so there are at most $D+D\delta$ pieces. For the hit count $M$ in one piece,
+\[
+ \Big(\sum_{\rm piece}x_i\Big)^p\le M^{p-1}\sum_{\rm piece}x_i^p .
+\]
+On a hit at $i$, $M=1+M_{-i}$ with $M_{-i}$ independent of $x_i$ and $\E\exp(M_{-i})\le\exp(2(\exp(1)-1))$. Thus the expected cost of this piece is bounded by $C_p\sum_{\rm piece}\E x_i^p$. Apply Hölder across pieces for the first bound in \eqref{loss}.
+
+Write $S_i=\sum_{j\in N_i}x_j$ and $L_i=B-S_i$. Since $L_i$ is independent of $x_i$,
+\begin{equation}\label{out}
+ H_0=\E\sum_i x_i L_i^{p-1}
+ \le \E B\,(\E B^p)^{1-1/p}=o(e).
+\end{equation}
+Choose $\gamma=\sqrt\delta$ and $r=\gamma D$. Return the empty set whenever
+\[
+ (B/2)^p\le r^{p-1}\sum_i x_i^p .
+\]
+These outcomes cost at most $2^p\gamma^{p-1}e$ in expected $B^p$. On all other outcomes remove vertices with $L_i>B/4$. The $p$th power of their total mass is at most $4^{p-1}\sum_i x_i L_i^{p-1}$. Two remaining active vertices $i,j$ have mass at least $B/2$ on $N_i\cap N_j$, measured with the original $x$. Hölder and the strict reverse of the empty-set test imply
+\[
+ |N_i\cap N_j|>r .
+\]
+
+For each $i$ let $A_i$ be the set of vertices outside $N_i$ with $|N_i\cap N_j|>r$. Double counting gives
+\[
+ r|A_i|\le \sum_j |N_i\cap N_j|=\sum_{k\in N_i}|N_k|\le D^2 .
+\]
+Remove $i$ if any member of $A_i$ was active originally. Take $C_*$ to be the surviving vertices with $x_i>0$. They form a clique when nonempty. To bound this last loss put $y_i=x_i\ind_{\{\exists j\in A_i:\ x_j>0\}}$. The indicator is independent of $x_i$, so
+\[
+ \sum_i\E y_i^p\le\frac{D}{\gamma}\frac{D\delta}{n}\sum_i\E x_i^p
+ =o(e/D^{p-1}).
+\]
+Indeed $D/\sqrt n=(e/D)^{1/(p-2)}\to0$. The $y_i$ themselves need not have the original dependency graph. Instead use $\sum_i\E S_i^p\le D^p\sum_i\E x_i^p\le De$ and
+\begin{align*}
+ \E\Big(\sum_i y_i\Big)^p
+ &\le \E\sum_i y_i B^{p-1}\\
+ &\lesssim_p H_0+
+   \Big(\sum_i\E y_i^p\Big)^{1/p}
+   \Big(\sum_i\E S_i^p\Big)^{1-1/p}=o(e).
+\end{align*}
+Minkowski now combines the losses. The tests use finitely many measurable comparisons.
+\end{proof}
+
+\section{Moment budgets and exact covariance}
+For $v>0$ denote by $Y_i(v)$ the centered version of $X_i\ind_{\{D|U_i|\le v\}}$. The following bounds hold for $v\in\{h/8,h,1\}$:
+\begin{align}
+ \E|Y_i(v)|^p &\le \E[|X_i|^p\ind_{\{D|U_i|\le v\}}]
+                   +O_p((D/(v\sqrt n))^{p-1}),\label{cent}\\
+ \left\|\Cov\Big(n^{-1/2}\sum_i Y_i(v)\Big)-\Sigma\right\|
+             &\lesssim e v^{2-p} .\label{cov}
+\end{align}
+Indeed $a=v\sqrt n/D\to\infty$ and the removed mean has norm at most $a^{1-p}$. Use Minkowski for \eqref{cent}. For \eqref{cov}, the removed part has $L^{p/(p-1)}$ norm at most $a^{2-p}$. Expand covariance into ordered neighboring pairs and telescope both factors. Each term costs $O(a^{2-p})$ by Hölder, including the products of means. Dividing by $n$ gives $O(Da^{2-p})$. Both errors vanish uniformly.
+
+\begin{lemma}[Repair]\label{repair}
+Suppose \eqref{design} holds up to $o(1)$ in covariance norm and with a uniform $o(1)$ excess in the vertex inequalities. Then $F(c)\le\al+o(1)$ on nonempty classes.
+\end{lemma}
+\begin{proof}
+It suffices to treat a subsequence on which $F(c)\ge b_0>0$. By \eqref{basic}, $I=\{i:c_i\ge b_0/2\}$ has at least $b_0 n/4$ vertices eventually. Fix $0<\theta<1$. Multiply the bulk by $1-\eta$ and the allocation by $\theta$, where $\eta\downarrow0$ dominates the errors, meaning they are $o(\eta)$. If $S$ denotes the original normalized bulk covariance then
+\[
+ P=\Sigma-(1-\eta)^2 S\succeq0,\qquad \|P\|=O(\eta)
+\]
+eventually by positive definiteness. Add independent centered vectors on $I$, independent also of the bulk, each with covariance $nP/|I|$ and constant length $\sqrt{n\tr P/|I|}$. To realize such a vector, use symmetric signs and choose a unit eigenvector with probabilities proportional to the eigenvalues, using zero if $P=0$. This restores covariance exactly.
+
+On $I$ the moment change is $O_{b_0}(\sqrt\eta)$ by Minkowski and the reduction in $c_i$ is at least $(1-\theta)b_0/2$. Off $I$ there is no added noise and both the moment and the allocation shrink by a factor at most $1-\eta$ eventually. Thus $\theta F(c)\le\al$. Let $\theta\uparrow1$ and use boundedness of the approximate objectives.
+\end{proof}
+
+\subsection{The upper bounds}
+Take $u=h$ for $q=1$ and $u=1$ for $q>1$. Apply Lemma~\ref{select} and set
+\[
+ c_{Ci}=n^{p/2}\E[x_i^p\ind_{\{C_*=C\}}],\qquad i\in C .
+\]
+Then $c_i$ costs at most the $p$th moment removed at vertex $i$. With bulk $Y_i(u)$, equations \eqref{cent}--\eqref{cov} and Lemma~\ref{repair} give $F(c)\le\al+o(1)$. By Minkowski separately on each event,
+\[
+ \E\left(\sum_{i\in C_*} x_i\right)^p
+ \le n^{-p/2}\sum_C s_C^p=e F(c).
+\]
+Restoring the discarded mass by \eqref{loss} and using \eqref{loads} for the mean yields
+\begin{equation}\label{top}
+ \E|J_u|^p\le e(\al+o(1)),\qquad
+ \E|J_u-\E J_u|^p\le e(\al+o(1)).
+\end{equation}
+For $q>1$ insert this in \eqref{wq} and \eqref{dist}. For $q=1$ the expectation in \eqref{w1} divided by $e$ is a mixture of $\kk(a)$ with total weight $\E|J_h-\E J_h|^p/e$. By \eqref{norm} and \eqref{top} the normalized error has distance $o(1)$ to $\al\mathcal C_\Sigma$. This proves both upper bounds, including when $\al\to0$.
+
+\section{Realizing an allocation by independent clique events}
+We prove the reverse bounds along any subsequence with $\al$ bounded away from zero. Choose designs \eqref{design} with $F(c)=\al+o(1)\ge b_0>0$ and fix $0<\theta<1$. For $q=1$ take a finite list of fixed nonzero vectors $a_j$ with weights $w_j>0$, $\sum_j w_j\le1$. The empty list is allowed. For $q>1$ use one vector of weight one,
+\[
+ a_1=zR\sqrt\la\,v,\qquad z>1,\quad |v|=1,\quad \Sigma v=\la v ,
+\]
+where $z$ is fixed for now. For each clique with $s_C>0$, independently choose a categorical mark $L_C$ equal to $a_j$ with probability
+\[
+ \rho_{Cj}=\frac{\theta s_C^p w_j}{n^{p/2}|a_j|^p}
+\]
+and zero otherwise. Use distinct vectors, combining repeated ones. Put
+\begin{equation}\label{shock}
+ V_i=\sqrt n\sum_{C\ni i,\ s_C>0}\frac{c_{Ci}^{1/p}}{s_C} L_C,\qquad
+ W=n^{-1/2}\sum_i(V_i-\E V_i)=\sum_C(L_C-\E L_C)
+\end{equation}
+with zero marks for omitted cliques. Use independent randomness from the bulk. Separated sets use disjoint marks. Write $M$ for the number of nonzero marks. For the fixed list or fixed $z$,
+\begin{equation}\label{mark}
+ \E M=\theta e F(c)\sum_j w_j |a_j|^{-p}=O(e),\qquad
+ \|\Cov W\|\le\sum_{C,j}\rho_{Cj}|a_j|^2=O(e).
+\end{equation}
+In particular the categorical probabilities are valid eventually. All estimates are uniform in the number of cliques.
+
+\subsection{The vertex constraints}
+For a specified nonzero mark the number of other hits has exponential moment at argument one at most $\exp((\exp(1)-1)\E M)$. Thus the conditional expectation of $M^{p-1}$ given this mark is $1+O_p(\E M)$, by $(1+k)^{p-1}-1\le C_p(\exp(k)-1)$ for integers $k\ge0$. Bounding the $p$th power of a sum of $M$ terms by $M^{p-1}$ times the sum of their $p$th powers gives
+\[
+ \E|V_i|^p\le (1+O(e))\theta c_i,\qquad
+ |\E V_i|\lesssim e^{1-1/p}.
+\]
+The second bound uses $\Prb(M>0)\le\E M$. For any $Z_i$ independent of the marks with uniformly bounded $p$-moment,
+\begin{equation}\label{cross}
+ \E|Z_i+V_i-\E V_i|^p
+ \le\E|Z_i|^p+\theta c_i+O(e^{1/p}).
+\end{equation}
+Indeed on $\{M>0\}$ the $L^p$ norm of the restricted $Z_i$ is $O(e^{1/p})$ by independence. Apply Minkowski there, take the $p$th power and then account for the deterministic centering.
+
+Clip the design bulk at $h\sqrt n/(8D)$ and center it, obtaining $\widetilde Y_i$ with normalized covariance $S$. Use \eqref{cent}--\eqref{cov} for this bulk and take $\eta\to0$ slowly enough that the errors and $e^{1/p}$ are $o(\eta)$. As in Lemma~\ref{repair}, use $I=\{i:c_i\ge b_0/2\}$ and the positive semidefinite matrix
+\[
+ P=\Sigma-(1-\eta)^2S-\Cov W=O(\eta).
+\]
+The equality on the right denotes a norm bound. Add the corresponding independent constant-length noise $A_i$ on $I$ and zero elsewhere. Set
+\[
+ Z_i=(1-\eta)\widetilde Y_i+A_i,\qquad X_i=Z_i+V_i-\E V_i .
+\]
+This is a centered $G$-dependent row of exact normalized covariance $\Sigma$. By \eqref{cross} the slack $(1-\theta)c_i$ absorbs the errors on $I$. Elsewhere the joint contraction by at least the fraction $\eta$ absorbs them as in Lemma~\ref{repair}. Thus all moment constraints hold for sufficiently large $n$.
+
+\subsection{Which shares cross the threshold?}
+Uniformly in $i$ we have $D|Z_i-\E V_i|/\sqrt n\le h/2$ eventually. Indeed $D/\sqrt n=o(h)$, the uncentered clipped term has bound $h/8$ after scaling and all the remaining deterministic bounds are $O(1)$ before scaling. On no hit $J_u=0$. On a single hit of type $j$ only vertices of that clique can cross the threshold. On each retained vertex the error relative to its uncentered share in \eqref{shock} is at most $h/(2D)$ after normalization. On each omitted vertex the share has norm at most $(u+h/2)/D$. Since a clique has at most $D$ vertices,
+\begin{equation}\label{one}
+ J_u=a_j+O(u)\quad\text{on one hit of type }j .
+\end{equation}
+This holds even when some shares are arbitrarily small. For a fixed finite list and $q=1$, the same argument over the union of hit cliques bounds $|J_h|$ by $C M$ on every outcome.
+
+\subsection{Consequences}
+For $q>1$, exactly one hit has probability $(1+O(e))\theta eF(c)|a_1|^{-p}$ by independence. On that event \eqref{one} gives $d_{RK}(J_1)\ge (z-1)R\sqrt\la-O(1)$. Ignoring all other events in the nonnegative expectation of \eqref{wq} yields
+\[
+ \frac{M_q(G)}{eR^{q-p}}\ge
+ \theta F(c)\la^{(q-p)/2}\frac{(z-1)^q}{z^p}+o(1).
+\]
+Let $\theta\uparrow1$ and optimize over fixed $z$, including arbitrarily large fixed $z$ for $q=p$.
+
+For $q=1$, $|\E J_h|=O(e)$ by \eqref{mark}. In \eqref{w1}, no hit costs $O(e^3)$ by \eqref{norm}. Two or more hits cost $O(e^2)$ by the quadratic bound and $\E[M(M-1)]\le(\E M)^2$. A single hit of type $j$ has probability $(1+O(e))\theta e F(c) w_j|a_j|^{-p}$. By \eqref{one} and continuity in $\|\cdot\|_*$ we obtain
+\[
+ \left\|\frac{\LL(T)-\Ga_\Sigma}{e}
+      -\theta F(c)\sum_j w_j\kk(a_j)\right\|_{\KR}=o(1).
+\]
+Approximate the compact set $\mathcal C_\Sigma$ by a finite net of such finite mixtures and take $\theta$ close to one. For each tolerance the estimates hold eventually for the entire net. This proves the reverse Hausdorff bound. On subsequences with $\al\to0$ the upper bound and nonemptiness alone suffice. Subsequence extraction now proves Theorems~\ref{main} and \ref{shape}, using \eqref{norm} for the $W_1$ maximum and Theorem~\ref{graph} for the replacement by $\be$.
+
+\section{A finite approximation at bounded or varying degree}\label{finite}
+The bulk in \eqref{design} can have an arbitrary joint law. We give an approximation using only finitely many real variables and constraints. Its size may be prohibitive.
+
+\begin{proposition}\label{discrete}
+Take the grid of mesh $n^{-2}$ in $[-n,n]^d$. Optimize over allocations and probability tables on the $n$-fold product of this grid. Require factorization of all marginal tables for separated pairs of vertex sets. Center each coordinate vector by its marginal mean. In \eqref{design} allow operator norm error $\xi_n=\sqrt e+1/n$ in covariance and replace one by $1+\xi_n$ in each budget. The maximum of $F(c)$ is $\al+o(1)$. For rational $p$ and algebraic $\Sigma$, this is a finite semialgebraic optimization.
+\end{proposition}
+\begin{proof}
+Clip a feasible bulk at $h\sqrt n/(8D)$ before centering. The errors in \eqref{cent} and \eqref{cov} are $o(\sqrt e)$, since $D/\sqrt n=(e/D)^{1/(p-2)}$ and $h=e^{1/(4p)}$. Round each clipped vector to a nearest grid point and then center. Local maps preserve graph dependence. Each change after centering relative to the centered clipped variable is $O_d(n^{-2})$, giving the same order of additional error in each moment bound. The normalized sum changes in $L^2$ by $O_d(n^{-3/2})$. Its original second moment is bounded, so the extra covariance error has the same order. The extra $1/n$ in $\xi_n$ absorbs rounding even when $e$ decays very quickly. This proves eventual feasibility with unchanged allocation. Conversely apply Lemma~\ref{repair} to an optimizer, which exists by compactness. Marginal factorizations are polynomial identities in table entries. Rational powers of nonnegative quantities have semialgebraic graphs, and the two matrix inequalities for covariance are semialgebraic by principal minors.
+\end{proof}
+
+\section{A semidefinite bound and the role of dimension}\label{theta}
+Put $t=\tr\Sigma$, $a=p/2$ and $\rho=m_p^{2/p}/t\ge1$. Consider the maximum $U(t)$ of $F(c)$ over allocations and real symmetric matrices $Q$ satisfying
+\begin{equation}\label{sdp}
+ Q\succeq0,\qquad Q_{ij}=0\quad(j\notin N_i),\qquad
+ \ind^\top Q\ind=nt,\qquad Q_{ii}^a+c_i\le1,
+\end{equation}
+where $\ind$ denotes the all-ones vector. This is a convex optimization with semidefinite constraints. Indeed each $s_C^p$ is concave in the nonnegative allocation, since it is the infimum of $\sum_{i\in C}c_{Ci}z_i^{1-p}$ over positive weights summing to one. Hölder gives the lower bound on that infimum and weights proportional to $c_{Ci}^{1/p}$ give equality by a limit if necessary.
+
+\begin{theorem}\label{semidef}
+For every nonempty class,
+\[
+ 0\le U(t)-\al\le C_p t(\rho-1)
+ \le C'_p\,\frac{\tr(\Sigma^2)}{t}.
+\]
+\end{theorem}
+\begin{proof}
+For any feasible bulk put $Q_{ij}=\E(Y_i\cdot Y_j)$. Centering and graph independence give the required zeros. Jensen gives the budgets. Hence $\al\le U(t)$.
+
+Choose an optimizer of \eqref{sdp} and write $u=U(t)$. We may take $u>0$ and $t(\rho-1)/u\le1$, since otherwise the first inequality follows with constant one. Use the matrix
+\[
+ Q'=\rho^{-1}Q+(1-\rho^{-1})nt\,\frac{\operatorname{diag}(c_i)}{\sum_i c_i}.
+\]
+By \eqref{basic}, $\sum_i c_i\ge nu$. The matrix $Q'$ preserves the zero pattern, positivity and sum constraint. Take a centered jointly Gaussian bulk with covariance blocks $Q'_{ij}\Sigma/t$. This law respects the graph because separated Gaussian blocks have zero cross covariance. The normalized sum has covariance $\Sigma$. Writing $\xi=t(\rho-1)/u$, the vertex costs satisfy
+\[
+ \E|Y_i|^p=(\rho Q'_{ii})^a
+ \le (Q_{ii}+\xi c_i)^a
+ \le Q_{ii}^a+a2^{a-1}\xi c_i.
+\]
+If $a2^{a-1}\xi<1$, reduce every allocation by this fraction to obtain a feasible design. Otherwise the trivial gap bound $u$ suffices. This proves the first estimate.
+
+For the second, let $w_j$ be the eigenvalues of $\Sigma/t$ and let $Z_j$ be independent standard normals. Then $\rho=\|\sum_j w_j Z_j^2\|_{L^a}$. Take integer $k=\lceil a\rceil$ and bound by the $L^k$ norm. In the $k$th moment expansion view the indices as independent draws from $(w_j)$. Terms with no repeated index have expectation one. Every term has expectation at most $\E|Z_1|^{2k}$ by Hölder. The chance of repetition is at most $\binom k2\sum_j w_j^2$, proving $\rho-1\lesssim_p\tr(\Sigma^2)/t^2$.
+\end{proof}
+
+\subsection{Vertex-transitive graphs}
+Define the theta number of the complement by the standard semidefinite formula
+\[
+ \vartheta_*=\vartheta(\overline G)=
+ \max\{\ind^\top Q\ind:Q\succeq0,\ \tr Q=1,\ Q_{ij}=0\text{ for }j\notin N_i\}.
+\]
+If $G$ is vertex-transitive with clique number $\om$, then for $0<t\le\vartheta_*$,
+\begin{equation}\label{vt}
+ \be=(\om/D)^{p-1},\qquad
+ U(t)=(\om/D)^{p-1}\big[1-(t/\vartheta_*)^{p/2}\big].
+\end{equation}
+Indeed the average diagonal cost in \eqref{sdp} is at least $(t/\vartheta_*)^{p/2}$ by the trace constraint implied by $\vartheta_*$ and Jensen. Use $|C|\le\om$ in \eqref{basic}. For equality average a theta optimizer over automorphisms and scale it to total sum $nt$. Its diagonal is constant $t/\vartheta_*$. Distribute each vertex's remaining budget equally over incident maximum cliques. Transitivity makes their number per vertex constant, so each clique attains equality in Hölder. Omitting the diagonal cost gives $\be$. If $t>\vartheta_*$ even the relaxation is infeasible.
+
+For copies of the five-cycle, $\om=2$, $D=3$ and $\vartheta_*=\sqrt5$. On one cycle the averaged matrix has diagonal $1/5$ and adjacent entry $b$. Its eigenvalues are $1/5+2b\cos(2\pi j/5)$, $0\le j<5$. Maximizing $1+10b$ under nonnegativity gives $\sqrt5$. Multiple copies give the same value by block diagonality. For $\Sigma=tI_d/d$ at fixed $0<t<\sqrt5$, a Gaussian bulk using the averaged optimizer is feasible for large $d$, since $(\rho t/\sqrt5)^{p/2}<1$. We obtain uniformly in the number of copies
+\[
+ \al=(2/3)^{p-1}\left[1-(t/\sqrt5)^{p/2}\right]+O_p(t/d).
+\]
+Thus one may take $2<t<\sqrt5$ and still have a positive limiting coefficient despite $t$ exceeding the clique number. For fixed sufficiently large $d$, if $\al_k$ is the coefficient on $k$ copies, independent concatenation gives $(k+l)\al_{k+l}\ge k\al_k+l\al_l$. Indeed use the two designs on disjoint sets of components. The normalized covariance is a weighted average of two copies of $\Sigma$. Thus $\al_k$ has a limit by superadditivity. Only the allocation comparison is uniform here. The transport asymptotics apply first at each fixed $d$.
+
+\subsection{An explicit scalar gap on the same graphs}
+\begin{proposition}\label{pentagon}
+For any nonempty scalar class on disjoint five-cycles with $D=3$, write $s=t/\sqrt5$, $a=p/2$ and $\delta_0=\sqrt{1+(\sqrt5-2)/4}-1$. Then
+\[
+ U(t)-\al\ \ge\
+ (2/3)^{p-1}(a-1)s^a\delta_0^2>0 .
+\]
+\end{proposition}
+\begin{proof}
+Fix a feasible scalar bulk $Y_i$. Index addition within each cycle modulo five. Set $X'_i=Y_i/\sqrt{s}$ and $S_i=\operatorname{sgn}(X'_i)$, choosing the positive sign at zero. Put
+\[
+ v=\frac1n\sum_i\E (X'_i)^2,\qquad
+ \Delta=\left(\frac1n\sum_i\E(X'_i-S_i)^2\right)^{1/2}.
+\]
+The theta bound gives $v\ge1$ and Minkowski gives $\sqrt v\le1+\Delta$. For any row $Z$ write $b_j(Z)=n^{-1}\sum_i\E Z_i Z_{i+j}$. By Cauchy--Schwarz,
+\[
+ |b_j(X')-b_j(S)|\le(\sqrt v+1)\Delta\le(2+\Delta)\Delta .
+\]
+Separation and centering give $b_2(X')=0$ and $\sqrt5=b_0(X')+2b_1(X')$. For signs,
+\[
+ S_i S_{i+1}+S_{i+1}S_{i+2}\le 1+S_i S_{i+2}.
+\]
+Average this inequality and transfer the three correlations at lags zero, one and two. It follows that $\sqrt5\le2+4(2+\Delta)\Delta$, so $\Delta\ge\delta_0$. No centering or independence of the rounded signs is used.
+
+For $x\ge0$ one has
+\[
+ x^p-1-a(x^2-1)\ge(a-1)(x-1)^2,
+\]
+because the difference equals $x[x^{p-1}-(p-1)x+p-2]\ge0$ by convexity. Apply this to $|X'_i|$, multiply by $s^a$ and average. Since $v\ge1$, the mean bulk cost is at least $s^a[1+(a-1)\delta_0^2]$. Each clique has size at most two, giving the result by \eqref{vt}.
+\end{proof}
+In particular, nonnegativity of $\al$ rules out scalar rows whenever $t>\sqrt5[1+(a-1)\delta_0^2]^{-1/a}$. This threshold is strictly below $\sqrt5$, where the semidefinite test alone ceases to allow rows.
+
+For instance take $t=1$. Independent scalar signs give feasibility at every length divisible by five. The positive gap above is independent of the number of copies. At the same trace, isotropic covariance of sufficiently large fixed dimension gives a strictly larger allocation coefficient by Theorem~\ref{semidef}. The transport formula also contains the separate least-eigenvalue factor.
+
+\section{Products and sensitivity to missing edges}
+For the strong graph product $G\boxtimes H$, two distinct pairs are adjacent when their coordinates agree or are adjacent in each factor. Every clique projects to cliques, and products of cliques are cliques. Consequently
+\begin{equation}\label{product}
+ P(G\boxtimes H)=P(G)P(H).
+\end{equation}
+For the upper bound use products of minimizing weights in \eqref{pure}. For the lower bound draw independent optimizing cliques from \eqref{antid} and take their product. The membership probabilities multiply. Also $P$ adds over disjoint unions by \eqref{pure}.
+
+In particular, take any fixed graph $H$ with closed degree bound $D_H$. Replace each vertex by a complete graph on $m$ vertices, and each edge by all edges between the corresponding groups. This gives $H\boxtimes K_m$ with closed bound $mD_H$. Because $P(K_m)=m^p$, its $\be$ equals that of $H$. Take disjoint copies in numbers growing fast enough for \eqref{reg}, with $m\to\infty$. Theorems~\ref{graph} and \ref{main} realize the purely combinatorial $\be$ of any fixed graph in the limiting transport formula, with arbitrary fixed positive definite covariance.
+
+\paragraph{Deleting a matching.}
+Take disjoint copies of $K_D$ with even $D\to\infty$ and enough copies to satisfy \eqref{reg}. Assume at least four vertices per component. Before deletion $\be=1$. After deleting a perfect matching within each component the graph is still vertex-transitive and each clique can take at most one vertex per matched pair. Its clique number is exactly $D/2$. Keeping the same upper bound $D$, equation \eqref{vt} gives $\be=2^{1-p}$. Both classes are eventually nonempty by Theorem~\ref{graph}. Thus the ratio of worst $W_q^q$ costs tends to $2^{1-p}$, while the fraction of edges deleted is $1/(D-1)$. This compares the $q$th powers of the distances.
+
+\section{Verification and scope}
+The \href{https://github.com/Kohze/prescribed-graph-transport/releases/tag/v0.1.0}{versioned archive} includes a Lean 4 module \cite{Lean,Mathlib} proving five finite statements used in Lemma~\ref{select}. The module establishes the common-mass bound, the overlap threshold by Hölder, the clique property of surviving vertices, the overlap count and the resulting candidate bound. Four further results verify the sign inequality, the real-power tangent bound, positivity of $\delta_0$ and its deduction from the lag inequalities in Proposition~\ref{pentagon}. The probability estimates, optimization results and analytic inputs have not been formally verified by this module. The archive also contains finite checks of the graph formulas.
+
+The reduction assumes the expansions in \cite{GT,W}, both preprints. It does not settle the critical case $p=q+2$, changing dimension in the transport limit, or the finer scale when the normalized coefficient vanishes. The finite optimization in Section~\ref{finite} gives no efficient algorithm for general graphs.
+
+\paragraph{AI assistance.}
+OpenAI tools assisted with research, proof development, review, formalization and writing.
+
+\begin{thebibliography}{10}\small\raggedright\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{CK} I.~Csiszár, J.~Körner, L.~Lovász, K.~Marton and G.~Simonyi. \href{https://www.renyi.hu/~simonyi/csklms.pdf}{\emph{Entropy splitting for antiblocking corners and perfect graphs}}. Combinatorica 10 (1990), 27--40.
+\bibitem{GT} R.~Gounder and S.~Schmidt. \emph{Gaussian transport bounds for dependency graphs of growing degree}. \href{https://github.com/Kohze/gaussian-transport-growing-graphs/releases/tag/v0.1.0}{Preprint, revision 6, 2026}.
+\bibitem{W} R.~Gounder and S.~Schmidt. \emph{First-order limits and sharp Wasserstein-1 constants for dependency graphs}. \href{https://github.com/Kohze/sharp-w1-dependency-graphs/releases/tag/v0.1.0}{Preprint, version 1, 2026}.
+\bibitem{fixed} R.~Gounder and S.~Schmidt. \emph{Sharp Wasserstein bounds for dependency graphs and the structure of extremal arrays}. Research draft, 2026.
+\bibitem{J} S.~Janson. \href{https://doi.org/10.1002/rsa.20008}{\emph{Large deviations for sums of partly dependent random variables}}. Random Structures \& Algorithms 24 (2004), 234--248.
+\bibitem{LA} T.~Liu and M.~Austern. \emph{Wasserstein-$p$ bounds in the central limit theorem under local dependence}. \href{https://arxiv.org/abs/2307.04188}{arXiv:2307.04188}.
+\bibitem{Lov} L.~Lovász. \href{https://doi.org/10.1109/TIT.1979.1055985}{\emph{On the Shannon capacity of a graph}}. IEEE Transactions on Information Theory 25 (1979), 1--7.
+\bibitem{Lean} L.~de Moura and S.~Ullrich. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{\emph{The Lean 4 theorem prover and programming language}}. CADE 28 (2021).
+\bibitem{Mathlib} The mathlib Community. \emph{The Lean mathematical library}. \href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+\bibitem{ZX} Y.~Zhang and Q.~Xie. \emph{Wasserstein-$p$ central limit theorem rates: From local dependence to Markov chains}. \href{https://arxiv.org/abs/2601.08184v3}{arXiv:2601.08184v3}.
+\end{thebibliography}
+\end{document}

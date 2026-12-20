@@ -1,0 +1,14 @@
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+e46399ba0699840a06d2a165d49ed041a0830e9a09f499f99816710485b17abb CliqueSelection.lean
+'CliqueSelection.common_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.large_overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.survive_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.pair_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.few_candidates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.sign_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.scalar_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CliqueSelection.lag_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CliqueSelection
+Audit passed. 9 declarations. Fresh imports: False

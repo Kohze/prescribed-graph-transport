@@ -1,0 +1,6 @@
+Exact primal and dual values at p=3: star 27, five-cycle 20, strong product 540
+24 exact missing-matching ratios certified
+32 sign configurations passed
+707 rational tangent identities passed
+1024 labelled graphs, 190464 active overlap tests, 36940 with conflict deletions
+Finite checks passed. No stochastic limit or analytic expansion is certified by this script.
